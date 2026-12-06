@@ -4,6 +4,8 @@ Data about the EU emission trading system (ETS). The EU emission trading system 
 
 ## Data
 
+This is a frozen snapshot of 15 May 2026. The source download on the European Environment Agency (EEA) site (sdi.eea.europa.eu/datashare) has been returning errors since late November 2026, so the data is no longer refreshed automatically. The script `scripts/process.py` is kept, and we will retry the source in January 2027.
+
 Aggregated data on greenhouse gas emissions and allowances. 
 
 ### Geographic coverage
