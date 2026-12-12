@@ -1,8 +1,11 @@
 {
   "name": "eu-emissions-trading-system",
-  "upkeep": {"mode": "frozen", "snapshot": "2026-05-15"},
-  "title": "European Union Emissions Trading System (EU ETS) data from EUTL",
-  "description": "Data about the EU emission trading system (ETS). The EU emission trading system (ETS) is one of the main measures introduced by the EU to achieve cost-efficient reductions of greenhouse gas emissions and reach its targets under the Kyoto Protocol and other commitments. The data mainly comes from the EU Transaction Log (EUTL). ",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-05-15"
+  },
+  "title": "EU carbon market emissions and allowances (EU ETS)",
+  "description": "Emissions from burning fuel for power and heat under the EU's carbon market more than halved between 2005 and 2024, while heavy industry such as steel, cement and refining cut far less. Allowances, verified emissions and surrendered units by country and sector in the EU Emissions Trading System, 2005–2025, from the EU Transaction Log.",
   "homepage": "http://www.eea.europa.eu/data-and-maps/data/european-union-emissions-trading-scheme-eu-ets-data-from-citl-7/",
   "version": "19",
   "licenses": [
@@ -21,51 +24,104 @@
   ],
   "views": [
     {
-      "name": "sector-emissions-trajectory",
-      "title": "EU ETS Emissions by Sector (2005–2025)",
-      "description": "Verified greenhouse gas emissions for the top 8 industrial sectors in the EU Emissions Trading System. Combustion of fuels dominates at over 1 Gt/yr but has fallen ~35% since 2008. Other sectors — cement, steel, refining — each contribute 20–150 Mt and show similar declining trends since Phase III tightening began in 2013.",
-      "resources": ["eu-ets-sector-emissions"],
-      "specType": "plot",
+      "name": "combustion-vs-industry",
+      "title": "Emissions from burning fuel in the EU carbon market have more than halved since 2005; industry's fell far less",
+      "description": "Verified emissions in million tonnes of CO2 equivalent, summed across all participating countries (the UK left after 2020). Industry is refining, steel, cement, lime, paper and bulk chemicals. 2025 is left out because its reports were still incomplete.",
+      "resources": [
+        "eu-ets-sector-emissions"
+      ],
+      "specType": "vega-lite",
       "spec": {
-        "height": 460,
-        "marginLeft": 65,
-        "marginRight": 20,
-        "x": {
-          "label": "Year",
-          "tickFormat": ".0f"
-        },
-        "y": {
-          "label": "Verified Emissions (Mt CO₂ equiv.)",
-          "grid": true
-        },
-        "color": {
-          "legend": true
-        },
-        "marks": [
+        "width": "container",
+        "height": 340,
+        "transform": [
           {
-            "type": "ruleY",
-            "staticData": [{ "y": 0 }],
-            "y": "y",
-            "stroke": "#e5e7eb"
+            "filter": "datum.year <= 2024 && indexof(datum.sector, '10 ') != 0"
           },
           {
-            "type": "line",
-            "x": "year",
-            "y": "emissions_mt",
-            "stroke": "sector",
-            "strokeWidth": 2,
-            "tip": true
+            "calculate": "indexof(datum.sector, '20 ') == 0 ? 'Burning fuel (mainly power and heat)' : 'Six heavy industries'",
+            "as": "Group"
           },
           {
-            "type": "dot",
-            "x": "year",
-            "y": "emissions_mt",
-            "stroke": "sector",
-            "fill": "sector",
-            "r": 2,
-            "tip": false
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "emissions_mt",
+                "as": "mt"
+              }
+            ],
+            "groupby": [
+              "Group",
+              "year"
+            ]
           }
-        ]
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "mt",
+            "type": "quantitative",
+            "scale": {
+              "zero": true
+            },
+            "axis": {
+              "title": "Verified emissions (million tonnes CO₂e)",
+              "format": ",d"
+            }
+          },
+          "color": {
+            "field": "Group",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Burning fuel (mainly power and heat)",
+                "Six heavy industries"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Group",
+              "type": "nominal",
+              "title": "Sector"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "mt",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "Million tonnes CO₂e"
+            }
+          ]
+        }
       }
     }
   ],
