@@ -26,7 +26,7 @@
     {
       "name": "combustion-vs-industry",
       "title": "Emissions from burning fuel in the EU carbon market have more than halved since 2005; industry's fell far less",
-      "description": "Verified emissions in million tonnes of CO2 equivalent, summed across all participating countries (the UK left after 2020). Industry is refining, steel, cement, lime, paper and bulk chemicals. 2025 is left out because its reports were still incomplete.",
+      "description": "Verified emissions in million tonnes of CO2 equivalent, summed across all participating countries (the UK left after 2020). Heavy industry is refining, steel, cement, lime, paper and bulk chemicals. 2025 is left out because its reports were still incomplete.",
       "resources": [
         "eu-ets-sector-emissions"
       ],
@@ -39,7 +39,7 @@
             "filter": "datum.year <= 2024 && indexof(datum.sector, '10 ') != 0"
           },
           {
-            "calculate": "indexof(datum.sector, '20 ') == 0 ? 'Burning fuel (mainly power and heat)' : 'Six heavy industries'",
+            "calculate": "indexof(datum.sector, '20 ') == 0 ? 'Burning fuel, mainly for power and heat' : 'Heavy industry'",
             "as": "Group"
           },
           {
@@ -89,8 +89,8 @@
             "type": "nominal",
             "scale": {
               "domain": [
-                "Burning fuel (mainly power and heat)",
-                "Six heavy industries"
+                "Burning fuel, mainly for power and heat",
+                "Heavy industry"
               ],
               "range": [
                 "#111827",
@@ -99,7 +99,8 @@
             },
             "legend": {
               "title": null,
-              "orient": "top"
+              "orient": "top",
+              "labelLimit": 400
             }
           },
           "tooltip": [
