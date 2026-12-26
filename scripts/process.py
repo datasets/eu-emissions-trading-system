@@ -38,6 +38,7 @@ ACTIVITY_CODES = {
     '43':    '43 Production of hydrogen and synthesis gas',
     '44':    '44 Production of soda ash and sodium bicarbonate',
     '45':    '45 Capture of greenhouse gases under Directive 2009/31/EC',
+    '50':    '50 Maritime transport',
     '99':    '99 Other activity opted-in under Art. 24',
     '20-99': '20-99 All stationary installations',
     '21-99': '21-99 All industrial installations (excl. combustion)',

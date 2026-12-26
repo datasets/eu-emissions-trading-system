@@ -8,6 +8,8 @@ This is a frozen snapshot of 15 May 2026. The source download on the European En
 
 Aggregated data on greenhouse gas emissions and allowances. 
 
+Shipping joined the carbon market in 2024 and is activity 50. It is not part of the stationary installations totals (20-99 and 21-99).
+
 ### Geographic coverage
 
 Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, United Kingdom
