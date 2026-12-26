@@ -4,7 +4,7 @@ Emissions from burning fuel for power and heat under the EU's carbon market more
 
 ## Data
 
-This is a frozen snapshot of 15 May 2026. The source download on the European Environment Agency (EEA) site (sdi.eea.europa.eu/datashare) has been returning errors since late November 2026, so the data is no longer refreshed automatically. The script `scripts/process.py` is kept, and we will retry the source in January 2027.
+This is a frozen snapshot of 15 May 2026. The source download on the European Environment Agency (EEA) site (sdi.eea.europa.eu/datashare) has been returning errors since late November 2026, so the data is no longer refreshed automatically. The agency has since published newer versions, in July and September 2026, which are not in this copy. The script `scripts/process.py` is kept, and we will retry the source in January 2027.
 
 Aggregated data on greenhouse gas emissions and allowances. 
 
