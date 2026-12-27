@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/eu-emissions-trading-system"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Emissions from burning fuel for power and heat under the EU's carbon market more than halved between 2005 and 2024, while heavy industry such as steel, cement and refining cut far less. Allowances, verified emissions and surrendered units by country and sector in the EU Emissions Trading System, 2005–2025, from the EU Transaction Log.
+Airlines run from Ireland now emit more than all of Ireland's power stations and factories. Across the EU's carbon market, emissions from burning fuel for power and heat more than halved between 2005 and 2024, while steel, cement and refining cut far less. Allowances, verified emissions and surrendered units by country and sector in the EU Emissions Trading System, 2005–2025, from the EU Transaction Log.
 
 ## Data
 
