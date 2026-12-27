@@ -34,95 +34,133 @@
       "spec": {
         "width": "container",
         "height": 340,
-        "transform": [
+        "layer": [
           {
-            "filter": "datum.year <= 2024 && indexof(datum.sector, '10 ') != 0"
-          },
-          {
-            "calculate": "indexof(datum.sector, '20 ') == 0 ? 'Burning fuel, mainly for power and heat' : 'Heavy industry'",
-            "as": "Group"
-          },
-          {
-            "aggregate": [
-              {
-                "op": "sum",
-                "field": "emissions_mt",
-                "as": "mt"
-              }
-            ],
-            "groupby": [
-              "Group",
-              "year"
-            ]
-          }
-        ],
-        "mark": {
-          "type": "line"
-        },
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "axis": {
-              "title": null,
-              "format": "d",
-              "tickCount": 8,
-              "grid": false
+            "mark": {
+              "type": "line"
             },
-            "scale": {
-              "zero": false
-            }
-          },
-          "y": {
-            "field": "mt",
-            "type": "quantitative",
-            "scale": {
-              "zero": true
-            },
-            "axis": {
-              "title": "Verified emissions (million tonnes CO₂e)",
-              "format": ",d"
-            }
-          },
-          "color": {
-            "field": "Group",
-            "type": "nominal",
-            "scale": {
-              "domain": [
-                "Burning fuel, mainly for power and heat",
-                "Heavy industry"
-              ],
-              "range": [
-                "#111827",
-                "#8b929d"
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "mt",
+                "type": "quantitative",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "title": "Verified emissions (million tonnes CO₂e)",
+                  "format": ",d"
+                }
+              },
+              "color": {
+                "field": "Group",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Burning fuel, mainly for power and heat",
+                    "Heavy industry"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "Group",
+                  "type": "nominal",
+                  "title": "Sector"
+                },
+                {
+                  "field": "year",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "mt",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Million tonnes CO₂e"
+                }
               ]
             },
-            "legend": {
-              "title": null,
-              "orient": "top",
-              "labelLimit": 400
-            }
+            "transform": [
+              {
+                "filter": "datum.year <= 2024 && indexof(datum.sector, '10 ') != 0"
+              },
+              {
+                "calculate": "indexof(datum.sector, '20 ') == 0 ? 'Burning fuel, mainly for power and heat' : 'Heavy industry'",
+                "as": "Group"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "emissions_mt",
+                    "as": "mt"
+                  }
+                ],
+                "groupby": [
+                  "Group",
+                  "year"
+                ]
+              }
+            ]
           },
-          "tooltip": [
-            {
-              "field": "Group",
-              "type": "nominal",
-              "title": "Sector"
+          {
+            "data": {
+              "values": [
+                {
+                  "year": 2010,
+                  "mt": 1500,
+                  "t": "Burning fuel"
+                },
+                {
+                  "year": 2010,
+                  "mt": 540,
+                  "t": "Heavy industry"
+                }
+              ]
             },
-            {
-              "field": "year",
-              "type": "quantitative",
-              "format": "d",
-              "title": "Year"
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": "bold"
             },
-            {
-              "field": "mt",
-              "type": "quantitative",
-              "format": ",.0f",
-              "title": "Million tonnes CO₂e"
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "mt",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              },
+              "color": {
+                "value": "#374151"
+              }
             }
-          ]
-        }
+          }
+        ]
       }
     }
   ],
