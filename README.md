@@ -8,7 +8,11 @@ This is a frozen snapshot of 15 May 2026. The source download on the European En
 
 Aggregated data on greenhouse gas emissions and allowances. 
 
-Shipping joined the carbon market in 2024 and is activity 50. It is not part of the stationary installations totals (20-99 and 21-99).
+Shipping joined the carbon market in 2024 and is activity 50. It is not part of the stationary installations totals (20-99 and 21-99), and it is not in the sector file `eu-ets-sector-emissions.csv`, although at about 90 million tonnes in 2024 it was almost as large as cement.
+
+**2025 is incomplete.** Some installations and ships had not reported when this copy was made: reported emissions from stationary installations are 963 million tonnes, against 1,017 million with the gaps filled by the agency's estimate (rows `2.1b`). Poland, Bulgaria and France have the largest gaps. The sector file uses the reported figures, so its 2025 values are too low.
+
+**The UK left after 2020**, so part of the fall in the totals comes from its departure. Without the UK, emissions from burning fuel still fell 53% between 2005 and 2024, against 59% with it. Fuel-burning plants in Northern Ireland stay in, under the code `XI`.
 
 ### Geographic coverage
 

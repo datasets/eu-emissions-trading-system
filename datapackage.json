@@ -132,7 +132,7 @@
       "path": "data/eu-ets-sector-emissions.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "description": "Aggregated EU ETS verified greenhouse gas emissions by main activity sector and year, derived from the eu-ets resource. Values are in megatonnes of CO₂ equivalent and cover the top emitting sectors from 2005 onwards.",
+      "description": "Aggregated EU ETS verified greenhouse gas emissions by main activity sector and year, derived from the eu-ets resource. Values are in megatonnes of CO₂ equivalent and cover eight large sectors from 2005 onwards. Shipping, which joined in 2024, is not included, and 2025 is incomplete.",
       "schema": {
         "fields": [
           {
